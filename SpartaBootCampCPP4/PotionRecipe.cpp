@@ -1,12 +1,15 @@
-﻿// Copyright 2025 <Sparta> // NOLINT
+// Copyright 2025 <Sparta>
 #include <iostream>
 #include <string>
 #include <vector>
 #include "PotionRecipe.h"
+#include "StockManager.h"
 
 PotionRecipe::PotionRecipe(const std::string& name,
     const std::vector<std::string>& ingredients)
     : potionName(name), ingredients(ingredients) {
+    // 스톡 초기화
+    StockManager::getInstance()->initializeStock(name);
 }
 
 void PotionRecipe::printPotionRecipeInfo() const {
@@ -30,4 +33,20 @@ const std::string& PotionRecipe::getPotionName() const {
 
 const std::vector<std::string>& PotionRecipe::getIngredients() const {
     return ingredients;
+}
+
+// StockManager 사용
+const int PotionRecipe::getStockCount() const {
+    return StockManager::getInstance()->getStock(potionName);
+}
+
+const int PotionRecipe::getMaxStockCount() const {
+    return StockManager::getInstance()->getMaxStock();
+}
+
+bool PotionRecipe::dispensePotion() {
+    return StockManager::getInstance()->dispensePotion(potionName);
+}
+void PotionRecipe::returnPotion() {
+    StockManager::getInstance()->returnPotion(potionName);
 }
