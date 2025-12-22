@@ -1,4 +1,4 @@
-﻿// Copyright 2025 <Sparta> // NOLINT
+// Copyright 2025 <Sparta>
 #include <iostream>
 #include <string>
 #include <vector>
