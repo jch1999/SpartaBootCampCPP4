@@ -13,7 +13,9 @@ int main() {
         std::cout << "1. 레시피 추가" << std::endl;
         std::cout << "2. 모든 레시피 출력" << std::endl;
         std::cout << "3. 레시피 검색" << std::endl;
-        std::cout << "4. 종료" << std::endl;
+        std::cout << "4. 포션 지급" << std::endl;
+        std::cout << "5. 포션 반납" << std::endl;
+        std::cout << "6. 종료" << std::endl;
         std::cout << "선택: ";
 
         int choice;
@@ -65,36 +67,51 @@ int main() {
         } else if (choice == 2) {
             myWorkshop.displayAllRecipes();
         } else if (choice == 3) {
-            while (true) {
-                std::cout << "1) 포션 이름으로 검색  2) 재료 이름으로 검색\n :";
-                std::cin >> choice;
-
-                if (std::cin.fail() || (choice > 2 || choice < 1)) {
-                    std::cout << "잘못된 입력입니다!\n";
-                    std::cin.clear();
-                    std::cin.ignore(10000, '\n');
-                    continue;
-                }
-
-                break;
-            }
+            choice = myWorkshop.chooseFindMethod();
             std::string name;
 
             if (choice == 1) {
                 std::cout << "포션 이름을 입력하세요.: ";
                 std::cin >> name;
-                myWorkshop.searchByName(name);
+                myWorkshop.findByName(name);
             } else {
                 std::cout << "재료를 입력하세요.: ";
                 std::cin >> name;
-                myWorkshop.searchByIngredient(name);
+                myWorkshop.findByIngredient(name);
             }
         } else if (choice == 4) {
+            choice = myWorkshop.chooseFindMethod();
+            std::string name;
+
+            if (choice == 1) {
+                std::cout << "포션 이름을 입력하세요.: ";
+                std::cin >> name;
+                myWorkshop.dispensePotionByName(name);
+            } else {
+                std::cout << "재료를 입력하세요.: ";
+                std::cin >> name;
+                myWorkshop.dispensePotionByIngredient(name);
+            }
+        } else if (choice == 5) {
+            choice = myWorkshop.chooseFindMethod();
+            std::string name;
+
+            if (choice == 1) {
+                std::cout << "포션 이름을 입력하세요.: ";
+                std::cin >> name;
+                myWorkshop.returnPotionByName(name);
+            } else {
+                std::cout << "재료를 입력하세요.: ";
+                std::cin >> name;
+                myWorkshop.returnPotionByIngredient(name);
+            }
+        } else if (choice == 6) {
             std::cout << "공방 문을 닫습니다..." << std::endl;
             break;
         } else {
             std::cout << "잘못된 선택입니다. 다시 시도하세요." << std::endl;
         }
+        std::cout << "\n\n";
     }
     return 0;
 }

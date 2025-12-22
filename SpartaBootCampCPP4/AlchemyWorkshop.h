@@ -11,8 +11,20 @@ class AlchemyWorkshop {
      void addRecipe(const std::string& name,
          const std::vector<std::string> ingredients);
      void displayAllRecipes() const;
-     void searchByName(const std::string& name) const;
-     void searchByIngredient(const std::string& ingredient) const;
+     int chooseFindMethod();
+
+     bool findByName(const std::string& name) const;
+     bool findByName(const std::string& name, PotionRecipe& outRecipe) const;
+
+     bool findByIngredient(const std::string& ingredient) const;
+     bool findByIngredient(const std::string& ingredient
+         , std::vector<PotionRecipe>& outRecipes) const;
+     const std::vector<PotionRecipe>& getAllRecipes() const;
+
+     void dispensePotionByName(std::string& potionName);
+     bool dispensePotionByIngredient(std::string& ingredient);
+     void returnPotionByName(std::string& potionName);
+     void returnPotionByIngredient(std::string& ingredient);
 
  private:
         std::vector<PotionRecipe> recipes;
